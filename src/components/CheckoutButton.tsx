@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Loader2, ArrowRight, ShieldCheck, Zap } from 'lucide-react';
+import { openPolarCheckoutPopup } from '@/lib/polarClient';
 
 interface CheckoutButtonProps {
   roleSlug?: string;
@@ -40,7 +41,7 @@ export default function CheckoutButton({
 
       const data = await res.json();
       if (data?.url) {
-        window.location.href = data.url;
+        await openPolarCheckoutPopup(data.url);
       } else {
         alert('Could not initiate checkout session. Please try again.');
         setLoading(false);

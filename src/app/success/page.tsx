@@ -19,6 +19,7 @@ import {
   Cpu,
 } from 'lucide-react';
 import { ALL_ROLES, getRoleBySlug } from '@/data/roles';
+import { openPolarCheckoutPopup } from '@/lib/polarClient';
 
 function SuccessContent() {
   const searchParams = useSearchParams();
@@ -87,7 +88,7 @@ function SuccessContent() {
       });
       const data = await res.json();
       if (data.url || data.checkoutUrl) {
-        window.location.href = data.url || data.checkoutUrl;
+        await openPolarCheckoutPopup(data.url || data.checkoutUrl);
       }
     } catch (e) {
       console.error(e);

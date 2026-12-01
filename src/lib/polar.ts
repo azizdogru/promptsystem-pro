@@ -22,6 +22,113 @@ export const POLAR_FALLBACK_LINKS = {
 
 const WEBHOOK_TOLERANCE_SECONDS = 300;
 
+const BASE_PRODUCT_PRICES: Record<string, number> = {
+  '294a1d0d-8066-46d1-91bf-2545569fe95b': 990,
+  '01731d58-3ef3-4df4-a0e0-47a4c5f5ecf1': 999,
+  '1c89c704-9f06-461e-bc50-981f05af504d': 2990,
+  '63c05312-6d8f-45f2-bad2-a12ff00b33e3': 1900,
+  'f9c62eab-01ff-426b-8e23-6d730309bbc7': 2900,
+  '7418009d-d174-4251-9135-ef63a62ed0b1': 3900,
+  'a44b6672-144c-4168-b6ed-8cd72e3d42b8': 4900,
+  'faebc52b-f864-4211-aaf1-50ed96fbfad7': 7900,
+};
+
+const dynamicProductCache = new Map<string, string>();
+const productPriceCache = new Map<string, number>();
+
+function formatPolarProductName(rawTitle: string): string {
+  return rawTitle
+    .replace(/\(USPS Certified Mail Dispatch\)/gi, '(+ Certified Mail)')
+    .replace(/\(Official Clean PDF\)/gi, '(Clean PDF)')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 64)
+    .trim();
+}
+
+async function getPolarProductPriceCents(productId: string, apiKey: string): Promise<number | null> {
+  if (BASE_PRODUCT_PRICES[productId]) return BASE_PRODUCT_PRICES[productId];
+  if (productPriceCache.has(productId)) return productPriceCache.get(productId)!;
+  try {
+    const res = await fetch(`https://api.polar.sh/v1/products/${productId}`, {
+      headers: { Accept: 'application/json', Authorization: `Bearer ${apiKey}` },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const amount = data?.prices?.find((p: { price_amount?: number; is_archived?: boolean }) => !p.is_archived && typeof p.price_amount === 'number')?.price_amount;
+      if (typeof amount === 'number' && amount > 0) {
+        productPriceCache.set(productId, amount);
+        return amount;
+      }
+    }
+  } catch {
+    // Fallback to base productId
+  }
+  return null;
+}
+
+async function resolvePolarProductId(params: {
+  fallbackProductId: string;
+  docTitle?: string;
+  apiKey: string;
+}): Promise<string> {
+  if (!params.docTitle) return params.fallbackProductId;
+  const cleanName = formatPolarProductName(params.docTitle);
+  if (cleanName.length < 3) return params.fallbackProductId;
+
+  const priceCents = await getPolarProductPriceCents(params.fallbackProductId, params.apiKey);
+  if (!priceCents) return params.fallbackProductId;
+
+  const cacheKey = `${cleanName}::${priceCents}`;
+  const cached = dynamicProductCache.get(cacheKey);
+  if (cached) return cached;
+
+  try {
+    const searchRes = await fetch(
+      `https://api.polar.sh/v1/products/?query=${encodeURIComponent(cleanName)}&is_archived=false&limit=20`,
+      { headers: { Accept: 'application/json', Authorization: `Bearer ${params.apiKey}` } }
+    );
+    if (searchRes.ok) {
+      const searchData = await searchRes.json();
+      const match = (searchData?.items || []).find(
+        (item: { id: string; name: string; prices?: Array<{ price_amount?: number; is_archived?: boolean }> }) =>
+          item.name === cleanName &&
+          item.prices?.some((p) => !p.is_archived && p.price_amount === priceCents)
+      );
+      if (match?.id) {
+        dynamicProductCache.set(cacheKey, match.id);
+        return match.id;
+      }
+    }
+
+    const createRes = await fetch('https://api.polar.sh/v1/products/', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${params.apiKey}`,
+      },
+      body: JSON.stringify({
+        name: cleanName,
+        description: `${cleanName} — Instant Digital Delivery`,
+        visibility: 'private',
+        prices: [{ amount_type: 'fixed', price_amount: priceCents, price_currency: 'usd' }],
+      }),
+    });
+    if (createRes.ok) {
+      const created = await createRes.json();
+      if (created?.id) {
+        dynamicProductCache.set(cacheKey, created.id);
+        return created.id;
+      }
+    }
+  } catch {
+    // Fallback safely to base productId
+  }
+  return params.fallbackProductId;
+}
+
+
 export async function createPolarCheckoutSession(params: {
   productId: string;
   fallbackCheckoutUrl: string;
@@ -43,8 +150,14 @@ export async function createPolarCheckoutSession(params: {
 
   if (apiKey) {
     try {
+      const targetProductId = await resolvePolarProductId({
+        fallbackProductId: params.productId,
+        docTitle: params.docTitle,
+        apiKey,
+      });
+
       const basePayload = {
-        products: [params.productId],
+        products: [targetProductId],
         success_url: params.successUrl,
         return_url: cleanOrigin,
         customer_billing_address: { country: 'US' },

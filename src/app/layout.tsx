@@ -1,3 +1,4 @@
+import Script from 'next/script';
 import { ClientToastHandler } from '@/components/ClientToastHandler';
 import { ClarityAnalytics } from '@/components/ClarityAnalytics';
 import type { Metadata } from 'next';
@@ -74,6 +75,7 @@ export default function RootLayout({
         <Footer />
         <Analytics />
         <ClarityAnalytics />
+              <Script src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@latest/dist/embed.global.js" strategy="afterInteractive" />
       </body>
     </html>
   );
