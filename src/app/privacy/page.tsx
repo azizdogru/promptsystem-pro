@@ -53,7 +53,7 @@ export default function PrivacyPage() {
               2. Payment & Transaction Security
             </h2>
             <p>
-              All payment transactions are handled through PCI-DSS Level 1 compliant merchant processors (Stripe / LemonSqueezy). We never receive, process, or store raw credit card numbers, CVV codes, or bank account credentials. All billing sessions are encrypted via bank-grade TLS/SSL 256-bit encryption.
+              All payment transactions are handled through PCI-DSS Level 1 compliant merchant processors (Stripe / Polar (polar.sh)). We never receive, process, or store raw credit card numbers, CVV codes, or bank account credentials. All billing sessions are encrypted via bank-grade TLS/SSL 256-bit encryption.
             </p>
           </section>
 

@@ -83,7 +83,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                <span>Stripe & LemonSqueezy Verified</span>
+                <span>Stripe & Polar (polar.sh) Verified</span>
               </li>
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />

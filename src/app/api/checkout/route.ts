@@ -1,3 +1,4 @@
+import { createPolarCheckoutSession, POLAR_PRODUCTS } from '@/lib/polar';
 import { NextResponse } from 'next/server';
 import { getRoleBySlug } from '@/data/roles';
 import { createDownloadToken } from '@/lib/downloadAuth';
@@ -32,76 +33,19 @@ export async function POST(req: Request) {
     const downloadToken = createDownloadToken('promptsystem_download');
     const redirectUrl = `${baseUrl}/success?plan=${plan}${roleSlug ? `&slug=${roleSlug}` : ''}&token=${encodeURIComponent(downloadToken)}`;
 
-    const apiKey = process.env.LEMONSQUEEZY_API_KEY;
-    const storeId = process.env.LEMONSQUEEZY_STORE_ID || '502656';
-    const variantId = process.env.LEMONSQUEEZY_VARIANT_ID || '2280326';
-
-    if (apiKey) {
-      try {
-        const lsRes = await fetch('https://api.lemonsqueezy.com/v1/checkouts', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            Accept: 'application/vnd.api+json',
-            'Content-Type': 'application/vnd.api+json',
-          },
-          body: JSON.stringify({
-            data: {
-              type: 'checkouts',
-              attributes: {
-                custom_price: priceCents,
-                product_options: {
-                  name: productName,
-                  description: productDescription,
-                  redirect_url: redirectUrl,
-                },
-                checkout_data: {
-                  email: email || undefined,
-                  custom: {
-                    site: 'promptsystem-pro',
-                    role: roleSlug || 'all',
-                    plan: plan,
-                  },
-                },
-              },
-              relationships: {
-                store: {
-                  data: {
-                    type: 'stores',
-                    id: String(storeId),
-                  },
-                },
-                variant: {
-                  data: {
-                    type: 'variants',
-                    id: String(variantId),
-                  },
-                },
-              },
-            },
-          }),
-        });
-
-        if (lsRes.ok) {
-          const resJson = await lsRes.json();
-          const checkoutUrl = resJson?.data?.attributes?.url;
-          if (checkoutUrl) {
-            return NextResponse.json({ url: checkoutUrl });
-          }
-        }
-      } catch (e) {
-        console.error('Dynamic LemonSqueezy session error:', e);
-      }
-    }
-
-    const fallbackBaseUrl = process.env.LEMONSQUEEZY_CHECKOUT_URL;
-    if (!fallbackBaseUrl || fallbackBaseUrl.includes('44ba076c-b57d-429b-af3d-6962ccf4dc46')) {
-      return NextResponse.json({ error: 'Payment gateway temporarily unavailable. Please try again shortly.' }, { status: 503 });
-    }
-
-    const fallbackUrl = `${fallbackBaseUrl}?checkout[custom][site]=promptsystem-pro&checkout[custom][role]=${roleSlug || 'all'}&checkout[custom][plan]=${plan}&checkout[success_url]=${encodeURIComponent(redirectUrl)}`;
-
-    return NextResponse.json({ url: fallbackUrl });
+    const tierCfg = POLAR_PRODUCTS.BY_CENTS[priceCents] || POLAR_PRODUCTS.BY_CENTS[2900];
+    const sep = redirectUrl.includes('?') ? '&' : '?';
+    const polarRes = await createPolarCheckoutSession({
+      productId: tierCfg.id,
+      fallbackCheckoutUrl: tierCfg.url,
+      successUrl: `${redirectUrl}${sep}checkout_id={CHECKOUT_ID}`,
+      returnUrl: baseUrl,
+      site: 'promptsystem-pro',
+      tier: plan,
+      docTitle: productName,
+      customerEmail: typeof email === 'string' ? email : null,
+    });
+    return NextResponse.json({ url: polarRes.url, checkoutUrl: polarRes.url });
   } catch (error) {
     console.error('Checkout API error:', error);
     return NextResponse.json({ error: 'Failed to process checkout' }, { status: 500 });
