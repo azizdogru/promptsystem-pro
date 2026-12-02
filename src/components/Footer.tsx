@@ -112,6 +112,8 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} All rights reserved.</p>
           <div className="flex items-center gap-4 sm:gap-6">
             <Link href="/about" className="hover:text-slate-300 transition">About Us</Link>
+            <Link href="/contact" className="hover:text-slate-300 transition">Contact</Link>
+            <Link href="/disclaimer" className="hover:text-slate-300 transition">Disclaimer &amp; Refund</Link>
             <Link href="/privacy" className="hover:text-slate-300 transition">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-slate-300 transition">Terms of Service</Link>
             <Link href="/vs/legalzoom" className="hover:text-slate-300 transition">vs LegalZoom</Link>

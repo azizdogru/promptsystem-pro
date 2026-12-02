@@ -77,7 +77,7 @@ export default function TermsPage() {
           <section className="space-y-2">
             <h2 className="text-base sm:text-lg font-bold text-white">5. Customer Support & Inquiries</h2>
             <p>
-              For technical support, billing inquiries, or document questions, please contact our support team at: <a href="mailto:support@promptsystem-pro.vercel.app" className="text-blue-400 underline hover:text-blue-300">support@promptsystem-pro.vercel.app</a>.
+              For technical support, billing inquiries, or document questions, please contact our support team at: <a href="mailto:support@legaldeliveryportal.com" className="text-blue-400 underline hover:text-blue-300">support@legaldeliveryportal.com</a>.
             </p>
           </section>
         </div>

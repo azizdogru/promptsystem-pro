@@ -14,62 +14,60 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="bg-slate-50 min-h-screen py-12 sm:py-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
-        <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">
-            <span>About PromptSystem Pro</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Built for Accuracy, Clarity &amp; Instant Delivery
-          </h1>
-          <p className="text-base text-slate-600 leading-relaxed max-w-3xl">
-            PromptSystem Pro specializes in role-based AI prompt systems and enterprise workflow kits. Every release is designed to give users transparent one-time pricing,
-            immediate digital access, and reliable inbox delivery without hidden subscriptions.
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+      <div className="space-y-3">
+        <span className="inline-flex items-center gap-2 text-xs font-semibold text-blue-400 uppercase tracking-wider">
+          About PromptSystem Pro
+        </span>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Built for Precision, Transparency &amp; Instant Delivery
+        </h1>
+        <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
+          PromptSystem Pro specializes in role-based AI prompt systems and enterprise workflow kits. Every release is designed to give users transparent one-time pricing,
+          immediate digital access, and reliable inbox delivery without hidden subscriptions.
+        </p>
+      </div>
+
+      <FounderTrustCard />
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-2">
+          <FileCheck2 className="w-5 h-5 text-blue-400" />
+          <h3 className="font-bold text-white text-sm">Structured Quality</h3>
+          <p className="text-xs text-slate-400 leading-relaxed">
+            Built from clean, structured schemas focused on real-world accuracy and usability.
           </p>
         </div>
-
-        <FounderTrustCard />
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-2 shadow-xs">
-            <FileCheck2 className="w-5 h-5 text-indigo-600" />
-            <h3 className="font-bold text-slate-900 text-sm">Structured Quality</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Every output is built from clean, structured templates focused on real-world usability.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-2 shadow-xs">
-            <Zap className="w-5 h-5 text-emerald-600" />
-            <h3 className="font-bold text-slate-900 text-sm">Instant Browser &amp; Inbox Access</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Unlock immediately after checkout and receive a backup copy and receipt in your email inbox.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-2 shadow-xs">
-            <ShieldCheck className="w-5 h-5 text-blue-600" />
-            <h3 className="font-bold text-slate-900 text-sm">One-Time Purchase</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Zero recurring billing or surprise auto-renewals. Pay once for the exact package you choose.
-            </p>
-          </div>
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-2">
+          <Zap className="w-5 h-5 text-emerald-400" />
+          <h3 className="font-bold text-white text-sm">Instant Browser &amp; Inbox Access</h3>
+          <p className="text-xs text-slate-400 leading-relaxed">
+            Unlock immediately after checkout and receive a backup copy and receipt in your inbox.
+          </p>
         </div>
-
-        <div className="rounded-2xl bg-slate-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div>
-            <h3 className="text-lg font-bold">Ready to get started?</h3>
-            <p className="text-xs text-slate-300 mt-1">
-              Return to PromptSystem Pro to configure and download your package.
-            </p>
-          </div>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shrink-0"
-          >
-            <span>Go to PromptSystem Pro</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-2">
+          <ShieldCheck className="w-5 h-5 text-indigo-400" />
+          <h3 className="font-bold text-white text-sm">One-Time Purchase</h3>
+          <p className="text-xs text-slate-400 leading-relaxed">
+            Zero recurring billing or surprise auto-renewals. Pay once for the exact package you choose.
+          </p>
         </div>
+      </div>
+
+      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h3 className="text-lg font-bold text-white">Ready to get started?</h3>
+          <p className="text-xs text-slate-400 mt-1">
+            Explore PromptSystem Pro and generate your package in minutes.
+          </p>
+        </div>
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shrink-0"
+        >
+          <span>Go to PromptSystem Pro</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
       </div>
     </div>
   );

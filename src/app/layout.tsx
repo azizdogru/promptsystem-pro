@@ -1,3 +1,4 @@
+import { OrganizationSchema } from '@/components/OrganizationSchema';
 import Script from 'next/script';
 import { ClientToastHandler } from '@/components/ClientToastHandler';
 import { ClarityAnalytics } from '@/components/ClarityAnalytics';
@@ -76,6 +77,7 @@ export default function RootLayout({
         <Analytics />
         <ClarityAnalytics />
               <Script src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@latest/dist/embed.global.js" strategy="afterInteractive" />
+              <OrganizationSchema />
       </body>
     </html>
   );

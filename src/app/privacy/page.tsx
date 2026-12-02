@@ -85,7 +85,7 @@ export default function PrivacyPage() {
           <section className="space-y-2">
             <h2 className="text-base sm:text-lg font-bold text-white">5. Contact & Privacy Inquiries</h2>
             <p>
-              For legal compliance inquiries, privacy questions, or data deletion requests regarding PromptSystem Pro, contact our privacy operations team at: <a href="mailto:support@promptsystem-pro.vercel.app" className="text-blue-400 underline hover:text-blue-300">support@promptsystem-pro.vercel.app</a>.
+              For legal compliance inquiries, privacy questions, or data deletion requests regarding PromptSystem Pro, contact our privacy operations team at: <a href="mailto:support@legaldeliveryportal.com" className="text-blue-400 underline hover:text-blue-300">support@legaldeliveryportal.com</a>.
             </p>
           </section>
         </div>
