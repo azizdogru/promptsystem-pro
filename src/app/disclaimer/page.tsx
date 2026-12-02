@@ -43,24 +43,27 @@ export default function DisclaimerPage() {
         <section className="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 sm:p-8 space-y-4">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <RefreshCw className="w-5 h-5 text-emerald-500" />
-            <span>2. 100% Satisfaction &amp; Refund Policy</span>
+            <span>2. Digital Delivery &amp; Refund Policy</span>
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed">
             All purchases on PromptSystem Pro are transparent <strong>one-time payments</strong> with zero recurring
             subscriptions or hidden auto-renewals.
           </p>
           <p className="text-sm text-slate-300 leading-relaxed">
-            If you experience any technical issue downloading your file, notice a formatting error, or are unsatisfied
-            with your generated package, contact us within <strong>14 days of purchase</strong> at 
+            Because digital PDFs, templates, and datasets are generated and unlocked immediately upon payment,{' '}
+            <strong>all digital downloads are final and non-refundable once delivered</strong>. Full refunds are issued
+            strictly in the following verified cases within <strong>14 days</strong>: (1) a technical error prevented
+            file generation or download and cannot be resolved by support, (2) an accidental duplicate charge occurred,
+            or (3) for USPS Certified Mail orders, cancellation is requested prior to the daily 2:00 PM EST
+            print-and-dispatch cutoff. Contact{' '}
             <a href="mailto:support@legaldeliveryportal.com" className="text-blue-400 underline hover:text-blue-300">
               support@legaldeliveryportal.com
-            </a> 
-            or through our 
+            </a>{' '}
+            or our{' '}
             <Link href="/contact" className="text-blue-400 underline hover:text-blue-300">
               Support Desk
-            </Link> 
-            with your order email or checkout reference. For USPS Certified Mail orders, full cancellation and refund
-            requests are honored anytime prior to the daily 2:00 PM EST print-and-dispatch cutoff.
+            </Link>{' '}
+            with your order email or reference ID.
           </p>
         </section>
 
