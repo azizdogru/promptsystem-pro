@@ -564,6 +564,52 @@ export default function RoleDetailPage({ params }: PageProps) {
         </div>
       </section>
 
+      {/* Related Role Playbooks & Category Benchmark (Internal Linking + Uniqueness) */}
+      {(() => {
+        const peerRoles = ALL_ROLES.filter((r) => r.category === kit.category && r.slug !== kit.slug);
+        const avgHours = peerRoles.length
+          ? Math.round(peerRoles.reduce((s, r) => s + r.hoursSavedWeekly, 0) / peerRoles.length)
+          : kit.hoursSavedWeekly;
+        const avgMonthlyVal = peerRoles.length
+          ? Math.round(peerRoles.reduce((s, r) => s + r.monthlyValueCreated, 0) / peerRoles.length)
+          : kit.monthlyValueCreated;
+        const related = peerRoles.slice(0, 6);
+        return (
+          <section className="px-4 py-12 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-6">
+            <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 space-y-2">
+              <h2 className="text-lg font-bold text-white">
+                {kit.role} vs. {kit.category} Category Benchmark
+              </h2>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Within <strong className="text-white">{kit.category}</strong> ({peerRoles.length + 1} specialized playbooks), professionals average <strong className="text-emerald-400">{avgHours} hours/week</strong> saved and <strong className="text-emerald-400">${avgMonthlyVal.toLocaleString()}/mo</strong> in productivity value. The <strong className="text-white">{kit.role}</strong> system targets <strong className="text-white">{kit.hoursSavedWeekly} hours/week</strong> (~${kit.monthlyValueCreated.toLocaleString()}/mo at ${kit.averageHourlyRate}/hr) across {kit.promptChains.length} production prompt chains tailored for {kit.industry}.
+              </p>
+            </div>
+            {related.length > 0 && (
+              <div>
+                <h3 className="text-base font-bold text-white mb-4">
+                  Related {kit.category} AI Workflow Playbooks
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                  {related.map((rel) => (
+                    <Link
+                      key={rel.slug}
+                      href={`/${rel.slug}`}
+                      className="rounded-xl border border-slate-800 bg-slate-900/40 p-4 hover:border-emerald-500/40 transition block"
+                    >
+                      <div className="text-[11px] text-emerald-400 font-semibold">{rel.industry}</div>
+                      <div className="text-sm font-bold text-white mt-1 line-clamp-1">{rel.role}</div>
+                      <div className="text-xs text-slate-400 mt-1">
+                        ~{rel.hoursSavedWeekly} hrs/wk saved • ${rel.monthlyValueCreated.toLocaleString()}/mo
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        );
+      })()}
+
       {/* Sticky Bottom Bar for Mobile / Conversion */}
       <div className="sticky bottom-0 z-40 border-t border-slate-800 bg-slate-950/95 backdrop-blur-md px-4 py-3.5 sm:hidden">
         <div className="flex items-center justify-between gap-3">
