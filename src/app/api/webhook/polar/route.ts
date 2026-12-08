@@ -150,7 +150,7 @@ export async function POST(req: NextRequest) {
         </ul>
       </div>
 
-      ${receiptUrl ? `<p style="font-size: 13px; color: #64748b;">Official Lemon Squeezy Receipt: <a href="${receiptUrl}" style="color: #6366f1;">View Receipt</a></p>` : ''}
+      ${receiptUrl ? `<p style="font-size: 13px; color: #64748b;">Official Payment Receipt: <a href="${receiptUrl}" style="color: #6366f1;">View Receipt</a></p>` : ''}
     </div>
     <div class="footer">
       <p>PromptSystem Pro • Enterprise AI Prompt Engineering Suite • 256-Bit SSL Encrypted</p>
