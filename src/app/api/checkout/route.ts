@@ -44,6 +44,10 @@ export async function POST(req: Request) {
       tier: plan,
       docTitle: productName,
       customerEmail: typeof email === 'string' ? email : null,
+      extraMetadata: {
+        plan: String(plan),
+        ...(roleSlug ? { slug: String(roleSlug) } : {}),
+      },
     });
     return NextResponse.json({ url: polarRes.url, checkoutUrl: polarRes.url });
   } catch (error) {

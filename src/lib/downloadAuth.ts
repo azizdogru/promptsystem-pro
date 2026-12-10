@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 
-const SECRET = process.env.DOWNLOAD_AUTH_SECRET || process.env.LEMONSQUEEZY_WEBHOOK_SECRET || 'promptsystem_secure_auth_key_2026';
+const SECRET = process.env.DOWNLOAD_AUTH_SECRET || process.env.POLAR_WEBHOOK_SECRET || 'promptsystem_secure_auth_key_2026';
 
 export function createDownloadToken(resource: string = 'promptsystem_download', expiryHours: number = 72): string {
   const expiry = Date.now() + expiryHours * 3600 * 1000;

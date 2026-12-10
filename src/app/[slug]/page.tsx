@@ -71,58 +71,18 @@ export default function RoleDetailPage({ params }: PageProps) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Product',
+        '@type': 'SoftwareApplication',
         name: `${kit.role} AI Operating System & Master Prompt Playbook`,
         description: kit.overview,
-        brand: {
-          '@type': 'Brand',
-          name: 'PromptSystem Pro',
-        },
-        image: `${baseUrl}/og-image.png`,
-        sku: `PROMPT-${kit.slug.toUpperCase()}-2026`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Claude, ChatGPT, Microsoft Word, Markdown',
+        url: `${baseUrl}/${kit.slug}`,
         offers: {
           '@type': 'Offer',
           price: '19.00',
           priceCurrency: 'USD',
-          validFrom: '2024-01-01',
-          priceValidUntil: '2027-12-31',
           availability: 'https://schema.org/InStock',
           url: `${baseUrl}/${kit.slug}`,
-          hasMerchantReturnPolicy: {
-            '@type': 'MerchantReturnPolicy',
-            applicableCountry: 'US',
-            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-            merchantReturnDays: 30,
-            returnMethod: 'https://schema.org/ReturnByMail',
-            returnFees: 'https://schema.org/FreeReturn',
-          },
-          shippingDetails: {
-            '@type': 'OfferShippingDetails',
-            shippingRate: {
-              '@type': 'MonetaryAmount',
-              value: '0.00',
-              currency: 'USD',
-            },
-            shippingDestination: {
-              '@type': 'DefinedRegion',
-              addressCountry: 'US',
-            },
-            deliveryTime: {
-              '@type': 'ShippingDeliveryTime',
-              handlingTime: {
-                '@type': 'QuantitativeValue',
-                minValue: 0,
-                maxValue: 0,
-                unitCode: 'DAY',
-              },
-              transitTime: {
-                '@type': 'QuantitativeValue',
-                minValue: 0,
-                maxValue: 0,
-                unitCode: 'DAY',
-              },
-            },
-          },
         },
       },
       {
@@ -208,6 +168,11 @@ export default function RoleDetailPage({ params }: PageProps) {
           <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
             {kit.subheadline}
           </p>
+          {kit.overview && (
+            <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-400">
+              {kit.overview}
+            </p>
+          )}
 
           {/* Value Metrics Grid */}
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 rounded-xl border border-slate-800 bg-slate-900/60 p-4 backdrop-blur-sm">
@@ -546,6 +511,31 @@ export default function RoleDetailPage({ params }: PageProps) {
           roleTitle={kit.role}
         />
       </section>
+
+      {/* Role-Specific Claude Project Knowledge Files (SSR) */}
+      {kit.knowledgeBaseSnippets && kit.knowledgeBaseSnippets.length > 0 && (
+        <section className="px-4 py-12 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-5">
+            <div className="border-b border-slate-800 pb-4">
+              <h2 className="text-xl font-bold text-white">
+                {kit.role} Knowledge Base Reference Files
+              </h2>
+              <p className="text-xs text-slate-400 mt-1">
+                Pre-structured context snippets ready to upload into Claude Projects or Custom GPT knowledge retrieval.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {kit.knowledgeBaseSnippets.map((kb, kIdx) => (
+                <div key={kIdx} className="rounded-xl border border-slate-800 bg-slate-950 p-4 space-y-2">
+                  <div className="text-xs font-mono font-bold text-emerald-400">{kb.fileName}</div>
+                  <p className="text-xs text-slate-300 font-medium">{kb.purpose}</p>
+                  <p className="text-[11px] text-slate-400 leading-relaxed">{kb.content}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* FAQ Section */}
       <section className="px-4 py-12 sm:px-6 lg:px-8 max-w-5xl mx-auto">

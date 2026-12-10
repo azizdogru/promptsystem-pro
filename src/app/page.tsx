@@ -18,6 +18,7 @@ import RoleSearch from '@/components/RoleSearch';
 import PromptSimulator from '@/components/PromptSimulator';
 import RoiCalculator from '@/components/RoiCalculator';
 import CheckoutButton from '@/components/CheckoutButton';
+import { SeoSchema } from '@/components/SeoSchema';
 
 export const metadata = {
   title: 'PromptSystem Pro — Production AI Operating Systems for 102 Professional Roles',
@@ -418,6 +419,7 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+      <SeoSchema />
     </div>
   );
 }

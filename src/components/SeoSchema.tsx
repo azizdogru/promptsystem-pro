@@ -1,85 +1,21 @@
 import React from 'react';
 
 export function SeoSchema() {
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: "Enterprise AI Workflows & Role Prompt Libraries",
-    description: "50+ industry-tested AI operating prompt libraries, Custom GPT workflows, and automation playbooks for professionals.",
-    brand: {
-      '@type': 'Brand',
-      name: "PromptSystem Pro",
-    },
-        image: 'https://promptsystem-pro.vercel.app/og-image.png',
-    sku: 'PROMPTSYSTEM-PRO-PRO-2026',
-    offers: {
-      '@type': 'Offer',
-      price: '29.00',
-      priceCurrency: 'USD',
-      validFrom: '2024-01-01',
-      priceValidUntil: '2027-12-31',
-      availability: 'https://schema.org/InStock',
-      url: 'https://promptsystem-pro.vercel.app',
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'US',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 30,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/FreeReturn',
-      },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: '0.00',
-          currency: 'USD',
-        },
-        shippingDestination: {
-          '@type': 'DefinedRegion',
-          addressCountry: 'US',
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 0,
-            maxValue: 0,
-            unitCode: 'DAY',
-          },
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 0,
-            maxValue: 0,
-            unitCode: 'DAY',
-          },
-        },
-      },
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: "4.9",
-      reviewCount: "142",
-      bestRating: '5',
-      worstRating: '1',
-    },
-  };
-
   const softwareSchema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: "PromptSystem Pro",
+    name: 'PromptSystem Pro',
+    description:
+      'Production-grade multi-step Chain-of-Thought AI operating systems, Claude Project configurations, and role-specific workflows in Microsoft Word (.docx), Markdown (.md), JSON, and PDF.',
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'All',
+    operatingSystem: 'Claude, ChatGPT, Microsoft Word, Markdown',
+    url: 'https://promptsystem-pro.vercel.app',
     offers: {
       '@type': 'Offer',
-      price: "29.00",
+      price: '19.00',
       priceCurrency: 'USD',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: "4.9",
-      reviewCount: "142",
+      availability: 'https://schema.org/InStock',
+      url: 'https://promptsystem-pro.vercel.app/#pricing',
     },
   };
 
@@ -89,29 +25,25 @@ export function SeoSchema() {
     mainEntity: [
       {
         '@type': 'Question',
-        name: "What AI models are these prompts designed for?",
+        name: 'What AI models are these prompt systems designed for?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "All workflows are tested and optimized for GPT-4o, Claude 3.5 Sonnet, and Gemini 1.5 Pro to produce high-grade professional deliverables.",
+          text: 'All workflows are tested and formatted with XML directives and Markdown variants for Anthropic Claude 3.5 Sonnet, OpenAI GPT-4o, and Gemini Pro.',
         },
       },
       {
         '@type': 'Question',
-        name: "Are these just simple generic prompts?",
+        name: 'What formats are delivered after purchase?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "No. These are multi-step system architectures featuring role parameters, negative constraints, and few-shot formatting rules.",
+          text: 'Every single-role or bundle download delivers unlocked .docx Word manuals, .md playbooks, Claude/GPT .json configs, 2-page PDF cheat sheets, and a complete .zip archive.',
         },
-      }
+      },
     ],
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}

@@ -31,7 +31,7 @@ function SuccessContent() {
   const [activeToken, setActiveToken] = useState<string>(urlToken);
   const [orderId, setOrderId] = useState<string>(orderParam);
 
-  const isBundle = plan === 'bundle' || !slug;
+  const isBundle = plan === 'bundle';
   const roleKit = slug ? getRoleBySlug(slug) : ALL_ROLES[0];
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [promptTab, setPromptTab] = useState<'claude' | 'chatgpt'>('claude');
@@ -303,6 +303,47 @@ function SuccessContent() {
           </a>
         </div>
       </div>
+
+      {/* All-Access Bundle Directory */}
+      {isBundle && (
+        <div className="rounded-2xl border border-emerald-500/30 bg-slate-900/70 p-6 md:p-8 space-y-5">
+          <div className="border-b border-slate-800 pb-4">
+            <h2 className="text-lg font-bold text-white">
+              All {ALL_ROLES.length} Role AI Operating Systems Unlocked in Your Bundle
+            </h2>
+            <p className="text-xs text-slate-400 mt-1">
+              Click any role below to download the complete .ZIP archive or editable Word (.docx) playbook directly.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[420px] overflow-y-auto pr-1">
+            {ALL_ROLES.map((r) => (
+              <div
+                key={r.slug}
+                className="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/80 px-3.5 py-2.5 text-xs"
+              >
+                <div className="min-w-0">
+                  <div className="font-semibold text-white truncate">{r.role}</div>
+                  <div className="text-[11px] text-slate-500 truncate">{r.category}</div>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <a
+                    href={`/api/download?slug=${r.slug}&format=zip&token=${encodeURIComponent(activeToken)}&order=${encodeURIComponent(orderId)}`}
+                    className="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500/25 transition"
+                  >
+                    .ZIP
+                  </a>
+                  <a
+                    href={`/api/download?slug=${r.slug}&format=docx&token=${encodeURIComponent(activeToken)}&order=${encodeURIComponent(orderId)}`}
+                    className="rounded-md bg-slate-800 border border-slate-700 px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:bg-slate-700 transition"
+                  >
+                    .DOCX
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* 1-Click System Prompt Copy Box with Claude vs ChatGPT Switcher */}
       {roleKit && (
