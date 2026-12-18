@@ -54,7 +54,7 @@ export default function ContactPage() {
 
         <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-bold text-white">Direct Support Email (Operated by Legal Delivery Portal)</div>
+            <div className="text-xs font-bold text-white">Direct Support Email</div>
             <div className="text-xs text-slate-400">Typical response time: within 24 hours (Mon–Sat)</div>
           </div>
           <a href="mailto:support@legaldeliveryportal.com" className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-400 hover:underline">
@@ -119,7 +119,6 @@ export default function ContactPage() {
                   <option value="Order Delivery Question">Order &amp; PDF Delivery Question</option>
                   <option value="Document Edit / Correction">Document Edit / Correction</option>
                   <option value="Billing & Refund Inquiry">Billing &amp; Refund Inquiry</option>
-                  <option value="USPS Certified Mail Tracking">USPS Certified Mail Tracking</option>
                   <option value="General Inquiry">General Inquiry</option>
                 </select>
               </div>

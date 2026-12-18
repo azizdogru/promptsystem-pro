@@ -33,7 +33,7 @@ export default function DisclaimerPage() {
             <span>1. Informational &amp; Productivity Software Disclaimer</span>
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed">
-            <strong>PromptSystem Pro</strong> (operated by Legal Delivery Portal) provides digital templates, datasets, and
+            <strong>PromptSystem Pro</strong> provides digital templates, datasets, and
             workflow tools for informational and business productivity purposes. We do not provide licensed financial,
             legal, immigration, or medical advice. Users are responsible for verifying suitability for their specific
             business or regulatory needs.
@@ -53,9 +53,7 @@ export default function DisclaimerPage() {
             Because digital PDFs, templates, and datasets are generated and unlocked immediately upon payment,{' '}
             <strong>all digital downloads are final and non-refundable once delivered</strong>. Full refunds are issued
             strictly in the following verified cases within <strong>14 days</strong>: (1) a technical error prevented
-            file generation or download and cannot be resolved by support, (2) an accidental duplicate charge occurred,
-            or (3) for USPS Certified Mail orders, cancellation is requested prior to the daily 2:00 PM EST
-            print-and-dispatch cutoff. Contact{' '}
+            file generation or download and cannot be resolved by support, or (2) an accidental duplicate charge occurred. Contact{' '}
             <a href="mailto:support@legaldeliveryportal.com" className="text-blue-400 underline hover:text-blue-300">
               support@legaldeliveryportal.com
             </a>{' '}
