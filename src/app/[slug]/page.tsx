@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: PageProps) {
 
   return {
     title: `${kit.role} — Production AI Prompt Chains & Operating System`,
-    description: `Deploy multi-step Chain-of-Thought AI prompt chains, Claude Project knowledge bases, and executive workflow automations for ${kit.role}. Accredited under ${kit.badge}.`,
+    description: `Multi-step Chain-of-Thought AI prompt chains, Claude/ChatGPT/Gemini project workflows, and automations tailored for ${kit.role} (${kit.badge}).`,
     alternates: {
       canonical: canonicalUrl,
     },
@@ -63,6 +63,18 @@ export async function generateMetadata({ params }: PageProps) {
 export default function RoleDetailPage({ params }: PageProps) {
   const kit = getRoleBySlug(params.slug);
   if (!kit) notFound();
+
+  const SHARED_UNIVERSAL_TITLES = new Set([
+    'Quality Assurance & Standards Compliance Audit',
+    'High-Stakes Stakeholder Briefing & Strategic Correspondence',
+    'Emergency Incident Triage & Corrective Action Protocol',
+    'Standard Operating Procedure (SOP) & Team Delegation Runbook',
+  ]);
+  const specializedChains = kit.promptChains.filter((c) => !SHARED_UNIVERSAL_TITLES.has(c.title));
+  const sharedGovernanceChains = kit.promptChains.filter((c) => SHARED_UNIVERSAL_TITLES.has(c.title));
+  const displayChains = specializedChains.length > 0 ? specializedChains : kit.promptChains.slice(0, 2);
+  const normalizeModelLabel = (m: string) =>
+    /claude\s*3\.5|gpt-4o/i.test(m) ? 'Claude / ChatGPT / Gemini' : m;
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://promptsystem-pro.vercel.app';
 
@@ -197,7 +209,7 @@ export default function RoleDetailPage({ params }: PageProps) {
                 <Cpu className="h-3.5 w-3.5 text-purple-400" />
                 <span>Supported Models</span>
               </span>
-              <p className="text-base font-bold text-white">Claude 3.5 & GPT-4o</p>
+              <p className="text-base font-bold text-white">Claude, ChatGPT &amp; Gemini</p>
             </div>
 
             <div className="space-y-1">
@@ -311,7 +323,7 @@ export default function RoleDetailPage({ params }: PageProps) {
         </div>
 
         <div className="space-y-6">
-          {kit.promptChains.map((chain) => (
+          {displayChains.map((chain) => (
             <div
               key={chain.id}
               className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-5"
@@ -331,25 +343,22 @@ export default function RoleDetailPage({ params }: PageProps) {
 
                 <div className="flex items-center gap-2 text-xs">
                   <span className="rounded border border-slate-700 bg-slate-800 px-2.5 py-1 text-slate-300">
-                    Model: {chain.recommendedModel}
+                    {normalizeModelLabel(chain.recommendedModel)}
                   </span>
                   <span className="rounded border border-slate-700 bg-slate-800 px-2.5 py-1 text-emerald-400 font-semibold">
                     {chain.complexity}
-                  </span>
-                  <span className="rounded border border-slate-700 bg-slate-800 px-2.5 py-1 text-cyan-400">
-                    ${chain.estimatedCostUsd}/run
                   </span>
                 </div>
               </div>
 
               {/* Objective */}
               <div className="text-xs text-slate-300 leading-relaxed">
-                <strong className="text-white">Core Objective:</strong> {chain.objective}
+                <strong className="text-white">Role Objective:</strong> {chain.objective}
               </div>
 
               {/* Steps */}
               <div className="space-y-2">
-                <span className="text-xs font-semibold text-slate-200">Execution Chain Steps:</span>
+                <span className="text-xs font-semibold text-slate-200">Workflow Steps:</span>
                 <ul className="space-y-1.5 text-xs text-slate-400">
                   {chain.chainSteps.map((s, idx) => (
                     <li key={idx} className="flex items-start gap-2">
@@ -360,27 +369,11 @@ export default function RoleDetailPage({ params }: PageProps) {
                 </ul>
               </div>
 
-              {/* Variables */}
-              <div className="rounded-xl border border-slate-800/80 bg-slate-950/70 p-4 space-y-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                  <FileText className="h-3.5 w-3.5 text-cyan-400" />
-                  <span>Dynamic Input Variables</span>
-                </span>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-                  {chain.variables.map((v) => (
-                    <div key={v.name} className="text-xs bg-slate-900 p-2.5 rounded border border-slate-800">
-                      <code className="text-emerald-400 font-bold">&#123;&#123;{v.name}&#125;&#125;</code>
-                      <p className="text-slate-400 mt-0.5 text-[11px]">{v.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
               {/* Sample Output Excerpt */}
               <div className="rounded-xl border border-slate-800 bg-slate-950 p-4 space-y-2">
                 <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5" />
-                  <span>Verified Output Sample</span>
+                  <span>{kit.role} Output Excerpt</span>
                 </span>
                 <div className="font-sans text-xs text-slate-300 leading-relaxed whitespace-pre-wrap max-h-[220px] overflow-y-auto">
                   {chain.sampleOutput}
@@ -388,69 +381,29 @@ export default function RoleDetailPage({ params }: PageProps) {
               </div>
             </div>
           ))}
-        </div>
-      </section>
 
-      {/* 30-60-90 Day Adoption Roadmap Section */}
-      <section className="px-4 py-12 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 md:p-8 space-y-6">
-          <div className="border-b border-slate-800 pb-4">
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-              <Calendar className="h-4 w-4" />
-              <span>Implementation Schedule</span>
-            </span>
-            <h2 className="mt-1 text-2xl font-bold text-white">
-              30-60-90 Day Firm AI Adoption Roadmap
-            </h2>
-            <p className="mt-1 text-xs text-slate-400">
-              Structured rollout plan ensuring complete team integration and zero operational disruption.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {kit.onboardingRoadmap.map((phase, pIdx) => (
-              <div key={pIdx} className="rounded-xl border border-slate-800 bg-slate-950 p-4 space-y-2.5">
-                <span className="text-xs font-bold text-emerald-400">{phase.window}</span>
-                <p className="text-xs text-slate-300 font-medium">{phase.objective}</p>
-                <ul className="space-y-1 text-[11px] text-slate-400">
-                  {phase.deliverables.map((d, dIdx) => (
-                    <li key={dIdx} className="flex items-start gap-1">
-                      <span className="text-emerald-400 font-bold">•</span>
-                      <span>{d}</span>
-                    </li>
-                  ))}
-                </ul>
+          {sharedGovernanceChains.length > 0 && (
+            <div className="rounded-2xl border border-slate-800 bg-slate-900/30 p-5 space-y-3">
+              <div className="text-xs font-bold text-slate-200">
+                Also Included in the {kit.role} Download Pack ({sharedGovernanceChains.length} Companion Governance Chains):
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Quality Control Audit Checklist Section */}
-      <section className="px-4 py-12 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-8 space-y-4">
-          <div className="flex items-center gap-2">
-            <CheckSquare className="h-5 w-5 text-cyan-400" />
-            <h3 className="text-lg font-bold text-white">
-              Weekly Quality Assurance & Audit Punchlist
-            </h3>
-          </div>
-          <p className="text-xs text-slate-400">
-            Standard operating punchlist for lead practitioners auditing team AI deliverables.
-          </p>
-
-          <div className="space-y-2 pt-2">
-            {kit.auditChecklistTasks.map((task, tIdx) => (
-              <div key={tIdx} className="flex items-start gap-2.5 text-xs text-slate-300 rounded-lg bg-slate-950 p-3 border border-slate-800">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span>{task}</span>
+              <div className="flex flex-wrap gap-2">
+                {sharedGovernanceChains.map((c) => (
+                  <span
+                    key={c.id}
+                    className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-xs text-slate-300"
+                  >
+                    <strong className="font-mono text-emerald-400 mr-1.5">{c.id}</strong>
+                    {c.title}
+                  </span>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Automation Recipes Section */}
+      {/* Role-Specific Automation Recipes Section */}
       <section className="px-4 py-12 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 md:p-8 space-y-6">
           <div className="border-b border-slate-800 pb-4">
